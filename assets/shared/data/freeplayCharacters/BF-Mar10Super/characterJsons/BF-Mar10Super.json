@@ -1,0 +1,11 @@
+{
+	"freeplayIdle": "freeplayIdle",
+	"freeplaySongPlay": "freeplaySongPlay",
+	"freeplayDebugMenu": "freeplayDebugMenu",
+	"fps": 24,
+	"scale": 0.65,
+	"flipX": false,
+	"antialiasing": true,
+	"offset": [0, 0],
+	"beatBop": true
+}

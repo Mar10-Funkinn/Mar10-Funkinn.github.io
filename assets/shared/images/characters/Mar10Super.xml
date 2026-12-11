@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="Untitled-2.png">
+	<!-- Created with Adobe Animate version 22.0.2.168 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="Mar10Super.png" x="0" y="0" width="326" height="458"/>
+	<SubTexture name="idle0000" x="326" y="0" width="320" height="458" frameX="-84" frameY="-68" frameWidth="536" frameHeight="531"/>
+	<SubTexture name="idle0001" x="646" y="0" width="348" height="440" frameX="-72" frameY="-87" frameWidth="536" frameHeight="531"/>
+	<SubTexture name="idle0002" x="994" y="0" width="536" height="274" frameX="0" frameY="-255" frameWidth="536" frameHeight="531"/>
+	<SubTexture name="idle0003" x="1530" y="0" width="276" height="531" frameX="-107" frameY="0" frameWidth="536" frameHeight="531"/>
+	<SubTexture name="idle0004" x="1806" y="0" width="338" height="436" frameX="-75" frameY="-90" frameWidth="536" frameHeight="531"/>
+	<SubTexture name="idle0005" x="326" y="0" width="320" height="458" frameX="-86" frameY="-64" frameWidth="536" frameHeight="531"/>
+	<SubTexture name="left1.png" x="2144" y="0" width="344" height="454"/>
+	<SubTexture name="left13.png" x="2488" y="0" width="376" height="431"/>
+	<SubTexture name="left5.png" x="2864" y="0" width="330" height="454"/>
+	<SubTexture name="left9.png" x="3194" y="0" width="291" height="467"/>
+	<SubTexture name="singDOWN0000" x="3485" y="0" width="450" height="339" frameX="0" frameY="-99" frameWidth="450" frameHeight="443"/>
+	<SubTexture name="singDOWN0001" x="0" y="531" width="418" height="353" frameX="-13" frameY="-84" frameWidth="450" frameHeight="443"/>
+	<SubTexture name="singDOWN0002" x="418" y="531" width="320" height="440" frameX="-54" frameY="0" frameWidth="450" frameHeight="443"/>
+	<SubTexture name="singDOWN0003" x="738" y="531" width="362" height="391" frameX="-39" frameY="-52" frameWidth="450" frameHeight="443"/>
+	<SubTexture name="singLEFT0000" x="1100" y="531" width="474" height="454" frameX="0" frameY="-1" frameWidth="476" frameHeight="455"/>
+	<SubTexture name="singLEFT0001" x="1574" y="531" width="455" height="454" frameX="-21" frameY="0" frameWidth="476" frameHeight="455"/>
+	<SubTexture name="singLEFT0002" x="2029" y="531" width="424" height="454" frameX="-50" frameY="0" frameWidth="476" frameHeight="455"/>
+	<SubTexture name="singLEFT0003" x="2453" y="531" width="401" height="454" frameX="-74" frameY="-1" frameWidth="476" frameHeight="455"/>
+	<SubTexture name="singRIGHT0000" x="2854" y="531" width="410" height="454" frameX="-8" frameY="-3" frameWidth="418" frameHeight="462"/>
+	<SubTexture name="singRIGHT0001" x="3264" y="531" width="399" height="454" frameX="-4" frameY="0" frameWidth="418" frameHeight="462"/>
+	<SubTexture name="singRIGHT0002" x="3663" y="531" width="381" height="454" frameX="0" frameY="-8" frameWidth="418" frameHeight="462"/>
+	<SubTexture name="singRIGHT0003" x="0" y="985" width="358" height="454" frameX="-6" frameY="-7" frameWidth="418" frameHeight="462"/>
+	<SubTexture name="singUP0000" x="358" y="985" width="283" height="510" frameX="-52" frameY="0" frameWidth="399" frameHeight="511"/>
+	<SubTexture name="singUP0001" x="641" y="985" width="305" height="479" frameX="-42" frameY="-27" frameWidth="399" frameHeight="511"/>
+	<SubTexture name="singUP0002" x="946" y="985" width="325" height="461" frameX="-30" frameY="-50" frameWidth="399" frameHeight="511"/>
+	<SubTexture name="singUP0003" x="1271" y="985" width="399" height="429" frameX="0" frameY="-70" frameWidth="399" frameHeight="511"/>
+</TextureAtlas>

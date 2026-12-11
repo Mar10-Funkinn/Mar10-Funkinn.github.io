@@ -1,0 +1,8 @@
+# Mar10Slice Character Select Roster
+# Format: characterJson::Display Name::Tagline::HexColor
+# Put up to 9 characters here (empty slots automatically become '?' LOCKED tiles!)
+# Any custom characters you add to mods/characters/ also auto-appear if there is room.
+bf::BOYFRIEND OG::The OG beep-boop legend::31B0D1
+GF_Playable::GIRLFRIEND::wait what::FF0000
+BF-Mar10super::BOYFRIEND MODDED::The Copycat beep-boop "legend"::31B0D1
+Mar10Super-Playable::MAR10SUPER::the kewl man maybe::FF0000

@@ -1,0 +1,41 @@
+{
+	"speed": 3,
+	"stage": "Mar10Stage",
+	"player1": "BF-Mar10Super",
+	"player2": "Mar10Super",
+	"events": [],
+	"notes": [
+		{
+			"gfSection": false,
+			"altAnim": false,
+			"sectionNotes": [
+				[0, 0, 0],
+				[300, 1, 0],
+				[600, 3, 0],
+				[800, 3, 0],
+				[1000, 1, 0],
+				[1200, 2, 0],
+				[1400, 1, 0]
+			],
+			"bpm": 150,
+			"sectionBeats": 4,
+			"changeBPM": false,
+			"mustHitSection": true
+		},
+		{
+			"gfSection": false,
+			"altAnim": false,
+			"sectionNotes": [],
+			"bpm": 150,
+			"sectionBeats": 4,
+			"changeBPM": false,
+			"mustHitSection": true
+		}
+	],
+	"gfVersion": "gf",
+	"format": "psych_v1",
+	"bpm": 150,
+	"needsVoices": true,
+	"song": "boring",
+	"offset": 0
+}

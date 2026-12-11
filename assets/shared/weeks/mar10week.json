@@ -1,0 +1,36 @@
+{
+	"storyName": "Mar10Week",
+	"difficulties": "Normal, Erect, Crazy, Nightmare",
+	"hideFreeplay": false,
+	"weekBackground": "stage",
+	"weekBefore": "tutorial",
+	"startUnlocked": true,
+	"weekCharacters": [
+		"dad",
+		"bf",
+		"gf"
+	],
+	"hideStoryMode": false,
+	"songs": [
+		[
+			"6quadrillionnotes",
+			"Mar10Super",
+			[
+				200,
+				0,
+				0
+			]
+		],
+		[
+			"boring",
+			"face",
+			[
+				0,
+				0,
+				0
+			]
+		]
+	],
+	"weekName": "Mar10Week",
+	"hiddenUntilUnlocked": false
+}

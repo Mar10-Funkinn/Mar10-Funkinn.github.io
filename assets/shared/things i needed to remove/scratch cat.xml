@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="scratch cat.png">
+	<!-- Created with Adobe Animate version 22.0.2.168 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="idle0000" x="565" y="1364" width="107" height="598" frameX="-62" frameY="0" frameWidth="233" frameHeight="598"/>
+	<SubTexture name="idle0001" x="2" y="2" width="233" height="454" frameX="0" frameY="-82" frameWidth="233" frameHeight="598"/>
+	<SubTexture name="idle0002" x="2" y="2" width="0" height="0" frameX="-114" frameY="-302" frameWidth="233" frameHeight="598"/>
+	<SubTexture name="idle0003" x="2" y="2" width="0" height="0" frameX="-114" frameY="-302" frameWidth="233" frameHeight="598"/>
+	<SubTexture name="idle0004" x="2" y="2" width="0" height="0" frameX="-114" frameY="-302" frameWidth="233" frameHeight="598"/>
+	<SubTexture name="singDOWN0000" x="277" y="1678" width="286" height="269" frameX="0" frameY="-22" frameWidth="286" frameHeight="293"/>
+	<SubTexture name="singDOWN0001" x="295" y="1069" width="281" height="293" frameX="0" frameY="0" frameWidth="286" frameHeight="293"/>
+	<SubTexture name="singLEFT0000" x="2" y="1374" width="273" height="308" frameX="0" frameY="0" frameWidth="277" frameHeight="309"/>
+	<SubTexture name="singLEFT0001" x="277" y="1374" width="273" height="302" frameX="-4" frameY="-7" frameWidth="277" frameHeight="309"/>
+	<SubTexture name="singRIGHT0000" x="2" y="458" width="303" height="314" frameX="-7" frameY="0" frameWidth="310" frameHeight="314"/>
+	<SubTexture name="singRIGHT0001" x="237" y="2" width="303" height="309" frameX="0" frameY="-4" frameWidth="310" frameHeight="314"/>
+	<SubTexture name="singUP0000" x="2" y="1069" width="291" height="303" frameX="-5" frameY="-3" frameWidth="303" frameHeight="307"/>
+	<SubTexture name="singUP0001" x="2" y="774" width="303" height="293" frameX="0" frameY="-12" frameWidth="303" frameHeight="307"/>
+	<SubTexture name="singUP0002" x="2" y="1684" width="273" height="305" frameX="-14" frameY="0" frameWidth="303" frameHeight="307"/>
+	<SubTexture name="singUP0003" x="2" y="1069" width="291" height="303" frameX="-6" frameY="-3" frameWidth="303" frameHeight="307"/>
+	<SubTexture name="singUP0004" x="2" y="1069" width="291" height="303" frameX="-6" frameY="-4" frameWidth="303" frameHeight="307"/>
+</TextureAtlas>
