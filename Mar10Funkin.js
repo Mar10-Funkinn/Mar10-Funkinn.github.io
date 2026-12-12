@@ -924,7 +924,7 @@ ApplicationMain.main = function() {
 ApplicationMain.create = function(config) {
 	var app = new openfl_display_Application();
 	ManifestResources.init(config);
-	app.meta.h["build"] = "76";
+	app.meta.h["build"] = "78";
 	app.meta.h["company"] = "ShadowMario";
 	app.meta.h["file"] = "Mar10Funkin";
 	app.meta.h["name"] = "Mar10 Funkin";
@@ -8757,7 +8757,7 @@ backend_Html5Notice.show = function(owner,message) {
 	if(flixel_FlxG.camera != null) {
 		flixel_FlxG.camera.shake(0.006,0.18);
 	}
-	backend_Html5Notice.activeBg = new flixel_FlxSprite(0,0).makeGraphic(flixel_FlxG.width,80,-16777216);
+	backend_Html5Notice.activeBg = new flixel_FlxSprite(0,0).makeGraphic(flixel_FlxG.width,84,-16777216);
 	backend_Html5Notice.activeBg.set_alpha(0);
 	var this1 = backend_Html5Notice.activeBg.scrollFactor;
 	this1.set_x(0);
@@ -8800,7 +8800,7 @@ backend_Html5Notice.show = function(owner,message) {
 	var bgRef = backend_Html5Notice.activeBg;
 	var txtRef = backend_Html5Notice.activeText;
 	var ownerRef = owner;
-	flixel_tweens_FlxTween.tween(bgRef,{ alpha : 0.8},0.12,{ ease : flixel_tweens_FlxEase.quadOut});
+	flixel_tweens_FlxTween.tween(bgRef,{ alpha : 0.82},0.12,{ ease : flixel_tweens_FlxEase.quadOut});
 	flixel_tweens_FlxTween.tween(txtRef,{ alpha : 1},0.12,{ ease : flixel_tweens_FlxEase.quadOut, onComplete : function(_) {
 		if(backend_Html5Notice.activeOwner != ownerRef) {
 			return;
@@ -95911,7 +95911,7 @@ var lime_utils_AssetCache = function() {
 	this.audio = new haxe_ds_StringMap();
 	this.font = new haxe_ds_StringMap();
 	this.image = new haxe_ds_StringMap();
-	this.version = 114050;
+	this.version = 665409;
 };
 $hxClasses["lime.utils.AssetCache"] = lime_utils_AssetCache;
 lime_utils_AssetCache.__name__ = "lime.utils.AssetCache";
@@ -152337,7 +152337,7 @@ states_FreeplayState.prototype = $extend(backend_MusicBeatState.prototype,{
 			this.add(this.fpCharLabel);
 		}
 		if(this.fpCharEntries.length == 0) {
-			this.fpCharLabel.set_text("Put PNG+XML in data/freeplayCharacters/<name>/");
+			this.fpCharLabel.set_text("NOT AVAILABLE IN THE HTML5 VERSION!");
 			return;
 		}
 	}
