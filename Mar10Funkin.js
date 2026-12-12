@@ -924,7 +924,7 @@ ApplicationMain.main = function() {
 ApplicationMain.create = function(config) {
 	var app = new openfl_display_Application();
 	ManifestResources.init(config);
-	app.meta.h["build"] = "69";
+	app.meta.h["build"] = "76";
 	app.meta.h["company"] = "ShadowMario";
 	app.meta.h["file"] = "Mar10Funkin";
 	app.meta.h["name"] = "Mar10 Funkin";
@@ -8739,6 +8739,110 @@ backend_Highscore.load = function() {
 	if(flixel_FlxG.save.data.songRating != null) {
 		backend_Highscore.songRating = flixel_FlxG.save.data.songRating;
 	}
+};
+var backend_Html5Notice = function() { };
+$hxClasses["backend.Html5Notice"] = backend_Html5Notice;
+backend_Html5Notice.__name__ = "backend.Html5Notice";
+backend_Html5Notice.show = function(owner,message) {
+	if(message == null) {
+		message = "NOT AVAILABLE IN THE HTML5 VERSION!";
+	}
+	backend_Html5Notice.clear();
+	backend_Html5Notice.activeOwner = owner;
+	try {
+		flixel_FlxG.sound.play(backend_Paths.returnSound("sounds/" + "cancelMenu",null,true),0.8);
+	} catch( _g ) {
+		haxe_NativeStackTrace.lastError = _g;
+	}
+	if(flixel_FlxG.camera != null) {
+		flixel_FlxG.camera.shake(0.006,0.18);
+	}
+	backend_Html5Notice.activeBg = new flixel_FlxSprite(0,0).makeGraphic(flixel_FlxG.width,80,-16777216);
+	backend_Html5Notice.activeBg.set_alpha(0);
+	var this1 = backend_Html5Notice.activeBg.scrollFactor;
+	this1.set_x(0);
+	this1.set_y(0);
+	var _this = backend_Html5Notice.activeBg;
+	var axes = 16;
+	if(axes == null) {
+		axes = 17;
+	}
+	if(axes == 1 || axes == 17) {
+		_this.set_x((flixel_FlxG.width - _this.get_width()) / 2);
+	}
+	if(axes == 16 || axes == 17) {
+		_this.set_y((flixel_FlxG.height - _this.get_height()) / 2);
+	}
+	backend_Html5Notice.activeText = new flixel_text_FlxText(0,0,flixel_FlxG.width - 40,message,32);
+	var folderKey = "fonts/" + "vcr.ttf";
+	backend_Html5Notice.activeText.setFormat("assets/" + folderKey,32,-65536,"center",flixel_text_FlxTextBorderStyle.OUTLINE,-16777216);
+	backend_Html5Notice.activeText.set_borderSize(2.5);
+	backend_Html5Notice.activeText.set_alpha(0);
+	var this1 = backend_Html5Notice.activeText.scrollFactor;
+	this1.set_x(0);
+	this1.set_y(0);
+	var _this = backend_Html5Notice.activeText;
+	if(17 == 1 || 17 == 17) {
+		_this.set_x((flixel_FlxG.width - _this.get_width()) / 2);
+	}
+	if(17 == 16 || 17 == 17) {
+		_this.set_y((flixel_FlxG.height - _this.get_height()) / 2);
+	}
+	if(flixel_FlxG.cameras != null && flixel_FlxG.cameras.list.length > 0) {
+		var topCam = flixel_FlxG.cameras.list[flixel_FlxG.cameras.list.length - 1];
+		backend_Html5Notice.activeBg.set_cameras([topCam]);
+		backend_Html5Notice.activeText.set_cameras([topCam]);
+	}
+	if(owner != null) {
+		owner.add(backend_Html5Notice.activeBg);
+		owner.add(backend_Html5Notice.activeText);
+	}
+	var bgRef = backend_Html5Notice.activeBg;
+	var txtRef = backend_Html5Notice.activeText;
+	var ownerRef = owner;
+	flixel_tweens_FlxTween.tween(bgRef,{ alpha : 0.8},0.12,{ ease : flixel_tweens_FlxEase.quadOut});
+	flixel_tweens_FlxTween.tween(txtRef,{ alpha : 1},0.12,{ ease : flixel_tweens_FlxEase.quadOut, onComplete : function(_) {
+		if(backend_Html5Notice.activeOwner != ownerRef) {
+			return;
+		}
+		flixel_tweens_FlxTween.tween(bgRef,{ alpha : 0},0.35,{ startDelay : 1.4});
+		flixel_tweens_FlxTween.tween(txtRef,{ alpha : 0},0.35,{ startDelay : 1.4, onComplete : function(_) {
+			if(backend_Html5Notice.activeBg == bgRef) {
+				backend_Html5Notice.clear();
+			}
+		}});
+	}});
+};
+backend_Html5Notice.clear = function() {
+	if(backend_Html5Notice.activeBg != null) {
+		flixel_tweens_FlxTween.cancelTweensOf(backend_Html5Notice.activeBg);
+		try {
+			if(backend_Html5Notice.activeOwner != null) {
+				backend_Html5Notice.activeOwner.remove(backend_Html5Notice.activeBg,true);
+			}
+		} catch( _g ) {
+			haxe_NativeStackTrace.lastError = _g;
+		}
+		if(backend_Html5Notice.activeBg.exists) {
+			backend_Html5Notice.activeBg.destroy();
+		}
+		backend_Html5Notice.activeBg = null;
+	}
+	if(backend_Html5Notice.activeText != null) {
+		flixel_tweens_FlxTween.cancelTweensOf(backend_Html5Notice.activeText);
+		try {
+			if(backend_Html5Notice.activeOwner != null) {
+				backend_Html5Notice.activeOwner.remove(backend_Html5Notice.activeText,true);
+			}
+		} catch( _g ) {
+			haxe_NativeStackTrace.lastError = _g;
+		}
+		if(backend_Html5Notice.activeText.exists) {
+			backend_Html5Notice.activeText.destroy();
+		}
+		backend_Html5Notice.activeText = null;
+	}
+	backend_Html5Notice.activeOwner = null;
 };
 var backend_InputFormatter = function() { };
 $hxClasses["backend.InputFormatter"] = backend_InputFormatter;
@@ -19576,6 +19680,16 @@ backend_ui_PsychUIInputText.prototype = $extend(flixel_group_FlxTypedSpriteGroup
 		this.updateCaret();
 	}
 	,updateCaret: function() {
+		if(this.text == null) {
+			this.set_text("");
+			return;
+		}
+		if(this._boundaries == null) {
+			this._boundaries = [];
+		}
+		if(this.textObj != null && this.textObj.text == null) {
+			this.textObj.set_text("");
+		}
 		if(this.textObj == null || !this.textObj.exists) {
 			return;
 		}
@@ -19712,6 +19826,12 @@ backend_ui_PsychUIInputText.prototype = $extend(flixel_group_FlxTypedSpriteGroup
 	}
 	,_boundaries: null
 	,set_text: function(v) {
+		if(v == null) {
+			v = "";
+		}
+		if(this._boundaries == null) {
+			this._boundaries = [];
+		}
 		var _g = 0;
 		var _g1 = this._boundaries.length;
 		while(_g < _g1) {
@@ -19908,7 +20028,7 @@ backend_ui_PsychUIDropDownMenu.prototype = $extend(backend_ui_PsychUIInputText.p
 		if(id >= 0) {
 			this.selectedIndex = id;
 			this.selectedLabel = v;
-			this.set_text(this.selectedLabel);
+			this.set_text(this.selectedLabel != null ? this.selectedLabel : "");
 		} else {
 			this.selectedIndex = -1;
 			this.selectedLabel = null;
@@ -19974,7 +20094,7 @@ backend_ui_PsychUIDropDownMenu.prototype = $extend(backend_ui_PsychUIInputText.p
 			vis = true;
 		}
 		if(!vis) {
-			this.set_text(this.selectedLabel);
+			this.set_text(this.selectedLabel != null ? this.selectedLabel : "");
 			this._curFilter = null;
 		}
 		this.curScroll = Math.max(0,Math.min(onlyAllowed != null ? onlyAllowed.length - 1 : this.list.length - 1,scroll)) | 0;
@@ -20060,6 +20180,9 @@ backend_ui_PsychUIDropDownMenu.prototype = $extend(backend_ui_PsychUIInputText.p
 		this.insert(1,item);
 	}
 	,set_list: function(v) {
+		if(v == null) {
+			v = [];
+		}
 		var selected = this.selectedLabel;
 		this.showDropDown(false);
 		var _g = 0;
@@ -95788,7 +95911,7 @@ var lime_utils_AssetCache = function() {
 	this.audio = new haxe_ds_StringMap();
 	this.font = new haxe_ds_StringMap();
 	this.image = new haxe_ds_StringMap();
-	this.version = 140598;
+	this.version = 114050;
 };
 $hxClasses["lime.utils.AssetCache"] = lime_utils_AssetCache;
 lime_utils_AssetCache.__name__ = "lime.utils.AssetCache";
@@ -152431,6 +152554,14 @@ states_FreeplayState.prototype = $extend(backend_MusicBeatState.prototype,{
 		this.add(this.mar10MixHud);
 		this.refreshMar10MixHud();
 		backend_MusicBeatState.prototype.create.call(this);
+		var noBounceCharText = new flixel_text_FlxText(40,flixel_FlxG.height - 170,420,"NOT AVAILABLE IN THE HTML5 VERSION!",22);
+		var folderKey = "fonts/" + "vcr.ttf";
+		noBounceCharText.setFormat("assets/" + folderKey,22,-65536,"center",flixel_text_FlxTextBorderStyle.OUTLINE,-16777216);
+		noBounceCharText.set_borderSize(2);
+		var this1 = noBounceCharText.scrollFactor;
+		this1.set_x(0);
+		this1.set_y(0);
+		this.add(noBounceCharText);
 		this.fpGoingDebug = false;
 		this.fpDebugSwitched = false;
 		this.fpStartingSong = false;
@@ -152526,7 +152657,7 @@ states_FreeplayState.prototype = $extend(backend_MusicBeatState.prototype,{
 			this.persistentUpdate = false;
 			states_FreeplayState.destroyFreeplayVocals();
 			flixel_FlxG.sound.play(backend_Paths.returnSound("sounds/" + "confirmMenu",null,true));
-			backend_MusicBeatState.switchState(new states_Mar10CharSelectState());
+			backend_Html5Notice.show(this);
 			return;
 		}
 		if(backend_WeekData.weeksList.length < 1) {
@@ -152777,10 +152908,10 @@ states_FreeplayState.prototype = $extend(backend_MusicBeatState.prototype,{
 					backend_Song.loadFromJson(poop,songLowercase);
 					states_PlayState.isStoryMode = false;
 					states_PlayState.storyDifficulty = this.curDifficulty;
-					haxe_Log.trace("CURRENT WEEK: " + backend_WeekData.getWeekFileName(),{ fileName : "source/states/FreeplayState.hx", lineNumber : 1109, className : "states.FreeplayState", methodName : "update"});
+					haxe_Log.trace("CURRENT WEEK: " + backend_WeekData.getWeekFileName(),{ fileName : "source/states/FreeplayState.hx", lineNumber : 1122, className : "states.FreeplayState", methodName : "update"});
 				} catch( _g ) {
 					var e = haxe_Exception.caught(_g);
-					haxe_Log.trace("ERROR! " + e.get_message(),{ fileName : "source/states/FreeplayState.hx", lineNumber : 1113, className : "states.FreeplayState", methodName : "update"});
+					haxe_Log.trace("ERROR! " + e.get_message(),{ fileName : "source/states/FreeplayState.hx", lineNumber : 1126, className : "states.FreeplayState", methodName : "update"});
 					var errorStr = e.get_message();
 					if(errorStr.indexOf("There is no TEXT asset with an ID of") != -1) {
 						errorStr = "Missing file: " + errorStr.substring(errorStr.indexOf(songLowercase),errorStr.length - 1);
@@ -152808,7 +152939,7 @@ states_FreeplayState.prototype = $extend(backend_MusicBeatState.prototype,{
 					return;
 				}
 				if(states_PlayState._lastLoadedModDirectory != backend_Mods.currentModDirectory) {
-					haxe_Log.trace("CHANGED MOD DIRECTORY, RELOADING STUFF",{ fileName : "source/states/FreeplayState.hx", lineNumber : 1133, className : "states.FreeplayState", methodName : "update"});
+					haxe_Log.trace("CHANGED MOD DIRECTORY, RELOADING STUFF",{ fileName : "source/states/FreeplayState.hx", lineNumber : 1146, className : "states.FreeplayState", methodName : "update"});
 					backend_Paths.freeGraphicsFromMemory();
 				}
 				states_LoadingState.prepareToSong();
@@ -154925,6 +155056,10 @@ states_Mar10CharSelectState.prototype = $extend(backend_MusicBeatState.prototype
 			}
 		}
 		if(this.get_controls().get_ACCEPT()) {
+			if(this.curIndex != 0) {
+				backend_Html5Notice.show(this);
+				return;
+			}
 			this.confirmSelection();
 		} else {
 			var _this = flixel_FlxG.keys.justPressed;
@@ -161962,6 +162097,13 @@ var states_editors_ChartingState = function(shouldReset) {
 $hxClasses["states.editors.ChartingState"] = states_editors_ChartingState;
 states_editors_ChartingState.__name__ = "states.editors.ChartingState";
 states_editors_ChartingState.__interfaces__ = [backend_ui_PsychUIEvent];
+states_editors_ChartingState._safeTrim = function(s) {
+	if(s == null) {
+		return "";
+	} else {
+		return StringTools.trim(Std.string(s));
+	}
+};
 states_editors_ChartingState.__super__ = backend_MusicBeatState;
 states_editors_ChartingState.prototype = $extend(backend_MusicBeatState.prototype,{
 	BACKUP_EXT: null
@@ -162712,7 +162854,7 @@ states_editors_ChartingState.prototype = $extend(backend_MusicBeatState.prototyp
 				if(this.vortexEnabled && this._keysPressedBuffer.indexOf(true) != -1) {
 					var typeSelected = this.noteTypes[this.noteTypeDropDown.selectedIndex];
 					if(typeSelected != null) {
-						typeSelected = StringTools.trim(typeSelected);
+						typeSelected = states_editors_ChartingState._safeTrim(typeSelected);
 						if(typeSelected.length < 1) {
 							typeSelected = null;
 						}
@@ -162721,7 +162863,7 @@ states_editors_ChartingState.prototype = $extend(backend_MusicBeatState.prototyp
 					var strumTime = backend_Conductor.songPosition - sectionStart;
 					strumTime -= strumTime % (backend_Conductor.stepCrochet * 16 / this.curQuant);
 					strumTime += sectionStart;
-					haxe_Log.trace("Vortex editor press at time: " + strumTime,{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 816, className : "states.editors.ChartingState", methodName : "update"});
+					haxe_Log.trace("Vortex editor press at time: " + strumTime,{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 821, className : "states.editors.ChartingState", methodName : "update"});
 					var deletedNotes = [];
 					var addedNotes = [];
 					var _g_current = 0;
@@ -163090,7 +163232,7 @@ states_editors_ChartingState.prototype = $extend(backend_MusicBeatState.prototyp
 										this.selectedNotes = this.curRenderedNotes.members.slice();
 										this.addUndoAction("Select Note",{ old : sel, current : this.selectedNotes.slice()});
 										this.onSelectNote();
-										haxe_Log.trace("Notes selected: " + this.selectedNotes.length,{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 1067, className : "states.editors.ChartingState", methodName : "update"});
+										haxe_Log.trace("Notes selected: " + this.selectedNotes.length,{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 1072, className : "states.editors.ChartingState", methodName : "update"});
 									} else {
 										var _this = flixel_FlxG.keys.justPressed;
 										if(_this.keyManager.checkStatusUnsafe(83,_this.status)) {
@@ -163143,7 +163285,7 @@ states_editors_ChartingState.prototype = $extend(backend_MusicBeatState.prototyp
 							continue;
 						}
 						var kind = !note.isEvent ? "note" : "event";
-						haxe_Log.trace("Removed " + kind + " at time: " + note.strumTime,{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 1086, className : "states.editors.ChartingState", methodName : "update"});
+						haxe_Log.trace("Removed " + kind + " at time: " + note.strumTime,{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 1091, className : "states.editors.ChartingState", methodName : "update"});
 						if(!note.isEvent) {
 							HxOverrides.remove(this.notes,note);
 							removedNotes.push(note);
@@ -163461,12 +163603,12 @@ states_editors_ChartingState.prototype = $extend(backend_MusicBeatState.prototyp
 								HxOverrides.remove(this.selectedNotes,closest);
 								this.addUndoAction("Select Note",{ old : sel, current : this.selectedNotes.slice()});
 							}
-							haxe_Log.trace("Notes selected: " + this.selectedNotes.length,{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 1339, className : "states.editors.ChartingState", methodName : "update"});
+							haxe_Log.trace("Notes selected: " + this.selectedNotes.length,{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 1344, className : "states.editors.ChartingState", methodName : "update"});
 						} else {
 							var _this = flixel_FlxG.keys.pressed;
 							if(!_this.keyManager.checkStatusUnsafe(17,_this.status)) {
 								var kind = !closest.isEvent ? "note" : "event";
-								haxe_Log.trace("Removed " + kind + " at time: " + closest.strumTime,{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 1344, className : "states.editors.ChartingState", methodName : "update"});
+								haxe_Log.trace("Removed " + kind + " at time: " + closest.strumTime,{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 1349, className : "states.editors.ChartingState", methodName : "update"});
 								if(!closest.isEvent) {
 									HxOverrides.remove(this.notes,closest);
 								} else {
@@ -163484,10 +163626,10 @@ states_editors_ChartingState.prototype = $extend(backend_MusicBeatState.prototyp
 					} else if(!holdingAlt && flixel_FlxG.mouse.y >= this.gridBg.y && flixel_FlxG.mouse.y < this.gridBg.y + this.gridBg.get_height()) {
 						var strumTime = diffY / states_editors_ChartingState.GRID_SIZE * backend_Conductor.stepCrochet / this.curZoom + this.cachedSectionTimes[this.curSec];
 						if(noteData >= 0) {
-							haxe_Log.trace("Added note at time: " + strumTime,{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 1362, className : "states.editors.ChartingState", methodName : "update"});
+							haxe_Log.trace("Added note at time: " + strumTime,{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 1367, className : "states.editors.ChartingState", methodName : "update"});
 							var didAdd = false;
 							var noteSetupData = [strumTime,noteData,0];
-							var typeSelected = StringTools.trim(this.noteTypes[this.noteTypeDropDown.selectedIndex]);
+							var typeSelected = states_editors_ChartingState._safeTrim(this.noteTypes[this.noteTypeDropDown.selectedIndex]);
 							if(typeSelected != null && typeSelected.length > 0) {
 								noteSetupData.push(typeSelected);
 							}
@@ -163512,7 +163654,7 @@ states_editors_ChartingState.prototype = $extend(backend_MusicBeatState.prototyp
 							this.selectedNotes.push(noteAdded);
 							this.addUndoAction("Add Note",{ notes : [noteAdded]});
 						} else if(!this.lockedEvents) {
-							haxe_Log.trace("Added event at time: " + strumTime,{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 1391, className : "states.editors.ChartingState", methodName : "update"});
+							haxe_Log.trace("Added event at time: " + strumTime,{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 1396, className : "states.editors.ChartingState", methodName : "update"});
 							var didAdd = false;
 							var eventAdded = this.createEvent([strumTime,[[this.eventsList[Math.max(this.eventDropDown.selectedIndex,0) | 0][0],this.value1InputText.text,this.value2InputText.text]]]);
 							var _g = this.sectionFirstEventID;
@@ -163768,7 +163910,7 @@ states_editors_ChartingState.prototype = $extend(backend_MusicBeatState.prototyp
 		if(isError == null) {
 			isError = false;
 		}
-		haxe_Log.trace(message,{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 1645, className : "states.editors.ChartingState", methodName : "showOutput"});
+		haxe_Log.trace(message,{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 1650, className : "states.editors.ChartingState", methodName : "showOutput"});
 		this.outputTxt.set_text(message);
 		this.outputTxt.set_y(flixel_FlxG.height - this.outputTxt.get_height() - 30);
 		this.outputAlpha = 4;
@@ -163989,7 +164131,7 @@ states_editors_ChartingState.prototype = $extend(backend_MusicBeatState.prototyp
 		this._cacheSections();
 	}
 	,onSongComplete: function() {
-		haxe_Log.trace("song completed",{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 1868, className : "states.editors.ChartingState", methodName : "onSongComplete"});
+		haxe_Log.trace("song completed",{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 1873, className : "states.editors.ChartingState", methodName : "onSongComplete"});
 		this.setSongPlaying(false);
 		backend_Conductor.songPosition = flixel_FlxG.sound.music.set_time(this.vocals.set_time(this.opponentVocals.set_time(flixel_FlxG.sound.music._length - 1)));
 		this.curSec = states_PlayState.SONG.notes.length - 1;
@@ -164101,8 +164243,8 @@ states_editors_ChartingState.prototype = $extend(backend_MusicBeatState.prototyp
 		}
 		this.notes.sort(states_PlayState.sortByTime);
 		this.events.sort(states_PlayState.sortByTime);
-		haxe_Log.trace("Note count: " + this.notes.length,{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 1949, className : "states.editors.ChartingState", methodName : "reloadNotes"});
-		haxe_Log.trace("Events count: " + this.events.length,{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 1950, className : "states.editors.ChartingState", methodName : "reloadNotes"});
+		haxe_Log.trace("Note count: " + this.notes.length,{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 1954, className : "states.editors.ChartingState", methodName : "reloadNotes"});
+		haxe_Log.trace("Events count: " + this.events.length,{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 1955, className : "states.editors.ChartingState", methodName : "reloadNotes"});
 		this.loadSection();
 	}
 	,createNote: function(note,secNum) {
@@ -164209,11 +164351,11 @@ states_editors_ChartingState.prototype = $extend(backend_MusicBeatState.prototyp
 				var lastSectionNum = states_PlayState.SONG.notes.length - 1;
 				if(secNum < lastSectionNum) {
 					while(states_PlayState.SONG.notes.length - 1 > secNum) states_PlayState.SONG.notes.pop();
-					haxe_Log.trace("breaking at section " + secNum,{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 2059, className : "states.editors.ChartingState", methodName : "_cacheSections"});
+					haxe_Log.trace("breaking at section " + secNum,{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 2064, className : "states.editors.ChartingState", methodName : "_cacheSections"});
 					reachedLimit = true;
 					break;
 				} else if(secNum == lastSectionNum) {
-					haxe_Log.trace("reached limit at section " + secNum,{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 2065, className : "states.editors.ChartingState", methodName : "_cacheSections"});
+					haxe_Log.trace("reached limit at section " + secNum,{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 2070, className : "states.editors.ChartingState", methodName : "_cacheSections"});
 					reachedLimit = true;
 				}
 			}
@@ -164237,7 +164379,7 @@ states_editors_ChartingState.prototype = $extend(backend_MusicBeatState.prototyp
 				row += rowRound;
 				time += timeAdd;
 				if(time >= flixel_FlxG.sound.music._length) {
-					haxe_Log.trace("created sections until " + (states_PlayState.SONG.notes.length - 1),{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 2105, className : "states.editors.ChartingState", methodName : "_cacheSections"});
+					haxe_Log.trace("created sections until " + (states_PlayState.SONG.notes.length - 1),{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 2110, className : "states.editors.ChartingState", methodName : "_cacheSections"});
 					reachedLimit = true;
 				}
 			}
@@ -164601,13 +164743,13 @@ states_editors_ChartingState.prototype = $extend(backend_MusicBeatState.prototyp
 			if(character.length < 1) {
 				Reflect.deleteField(states_PlayState.SONG,"gameOverChar");
 			}
-			haxe_Log.trace("selected " + character,{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 2431, className : "states.editors.ChartingState", methodName : "addDataTab"});
+			haxe_Log.trace("selected " + character,{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 2436, className : "states.editors.ChartingState", methodName : "addDataTab"});
 		});
 		objY += 40;
 		this.gameOverSndInputText = new backend_ui_PsychUIInputText(objX,objY,120,"",8);
 		this.gameOverSndInputText.onChange = function(old,cur) {
 			states_PlayState.SONG.gameOverSound = cur;
-			if(StringTools.trim(cur).length < 1) {
+			if(states_editors_ChartingState._safeTrim(cur).length < 1) {
 				Reflect.deleteField(states_PlayState.SONG,"gameOverSound");
 			}
 		};
@@ -164615,7 +164757,7 @@ states_editors_ChartingState.prototype = $extend(backend_MusicBeatState.prototyp
 		this.gameOverLoopInputText = new backend_ui_PsychUIInputText(objX,objY,120,"",8);
 		this.gameOverLoopInputText.onChange = function(old,cur) {
 			states_PlayState.SONG.gameOverLoop = cur;
-			if(StringTools.trim(cur).length < 1) {
+			if(states_editors_ChartingState._safeTrim(cur).length < 1) {
 				Reflect.deleteField(states_PlayState.SONG,"gameOverLoop");
 			}
 		};
@@ -164623,7 +164765,7 @@ states_editors_ChartingState.prototype = $extend(backend_MusicBeatState.prototyp
 		this.gameOverRetryInputText = new backend_ui_PsychUIInputText(objX,objY,120,"",8);
 		this.gameOverRetryInputText.onChange = function(old,cur) {
 			states_PlayState.SONG.gameOverEnd = cur;
-			if(StringTools.trim(cur).length < 1) {
+			if(states_editors_ChartingState._safeTrim(cur).length < 1) {
 				Reflect.deleteField(states_PlayState.SONG,"gameOverEnd");
 			}
 		};
@@ -164636,13 +164778,13 @@ states_editors_ChartingState.prototype = $extend(backend_MusicBeatState.prototyp
 			if(states_PlayState.SONG.arrowSkin != _gthis.noteTextureInputText.text) {
 				changed = true;
 			}
-			states_PlayState.SONG.arrowSkin = StringTools.trim(_gthis.noteTextureInputText.text);
-			if(StringTools.trim(states_PlayState.SONG.arrowSkin).length < 1) {
+			states_PlayState.SONG.arrowSkin = states_editors_ChartingState._safeTrim(_gthis.noteTextureInputText.text);
+			if(states_editors_ChartingState._safeTrim(states_PlayState.SONG.arrowSkin).length < 1) {
 				states_PlayState.SONG.arrowSkin = null;
 			}
 			if(changed) {
 				var textureLoad = "images/" + _gthis.noteTextureInputText.text + ".png";
-				if(backend_Paths.fileExists(textureLoad,"IMAGE") || StringTools.trim(_gthis.noteTextureInputText.text) == "") {
+				if(backend_Paths.fileExists(textureLoad,"IMAGE") || states_editors_ChartingState._safeTrim(_gthis.noteTextureInputText.text) == "") {
 					var _g = 0;
 					var _g1 = _gthis.notes;
 					while(_g < _g1.length) {
@@ -164659,7 +164801,7 @@ states_editors_ChartingState.prototype = $extend(backend_MusicBeatState.prototyp
 						}
 						note.updateHitbox();
 					}
-					if(StringTools.trim(_gthis.noteTextureInputText.text).length > 0) {
+					if(states_editors_ChartingState._safeTrim(_gthis.noteTextureInputText.text).length > 0) {
 						_gthis.showOutput("Reloaded notes to: \"" + textureLoad + "\"");
 					} else {
 						_gthis.showOutput("Reloaded notes to default texture");
@@ -164672,7 +164814,7 @@ states_editors_ChartingState.prototype = $extend(backend_MusicBeatState.prototyp
 		this.noteSplashesInputText = new backend_ui_PsychUIInputText(objX + 140,objY,120,"");
 		this.noteSplashesInputText.onChange = function(old,cur) {
 			states_PlayState.SONG.splashSkin = cur;
-			if(StringTools.trim(cur).length < 1) {
+			if(states_editors_ChartingState._safeTrim(cur).length < 1) {
 				states_PlayState.SONG.splashSkin = null;
 			}
 		};
@@ -164845,7 +164987,7 @@ states_editors_ChartingState.prototype = $extend(backend_MusicBeatState.prototyp
 		this.susLengthStepper = new backend_ui_PsychUINumericStepper(objX,objY,backend_Conductor.stepCrochet / 2,0,0,backend_Conductor.stepCrochet * 128,1,80);
 		this.susLengthStepper.onValueChange = function() {
 			var halfStep = backend_Conductor.stepCrochet / 2;
-			haxe_Log.trace(halfStep,{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 2683, className : "states.editors.ChartingState", methodName : "addNoteTab", customParams : [_gthis.susLengthStepper.value]});
+			haxe_Log.trace(halfStep,{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 2688, className : "states.editors.ChartingState", methodName : "addNoteTab", customParams : [_gthis.susLengthStepper.value]});
 			var val = Math.round(_gthis.susLengthStepper.value / halfStep) * halfStep;
 			_gthis.susLengthStepper.set_value(val);
 			if(_gthis.susLengthLastVal != _gthis.susLengthStepper.value) {
@@ -164892,7 +165034,7 @@ states_editors_ChartingState.prototype = $extend(backend_MusicBeatState.prototyp
 		objY += 40;
 		this.noteTypeDropDown = new backend_ui_PsychUIDropDownMenu(objX,objY,[],function(id,changeToType) {
 			var newSelected = [];
-			var typeSelected = StringTools.trim(_gthis.noteTypes[id]);
+			var typeSelected = states_editors_ChartingState._safeTrim(_gthis.noteTypes[id]);
 			var _g = 0;
 			var _g1 = _gthis.selectedNotes;
 			while(_g < _g1.length) {
@@ -165277,7 +165419,7 @@ states_editors_ChartingState.prototype = $extend(backend_MusicBeatState.prototyp
 					while(_g < notetypeFile.length) {
 						var ntTyp = notetypeFile[_g];
 						++_g;
-						var name = StringTools.trim(ntTyp);
+						var name = states_editors_ChartingState._safeTrim(ntTyp);
 						if(this.noteTypes.indexOf(name) == -1) {
 							this.noteTypes.push(name);
 						}
@@ -165431,23 +165573,23 @@ states_editors_ChartingState.prototype = $extend(backend_MusicBeatState.prototyp
 			_gthis.updateJsonData();
 			_gthis.updateHeads(true);
 			_gthis.loadMusic();
-			haxe_Log.trace("selected " + character,{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 3271, className : "states.editors.ChartingState", methodName : "addSongTab"});
+			haxe_Log.trace("selected " + character,{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 3276, className : "states.editors.ChartingState", methodName : "addSongTab"});
 		});
 		this.stageDropDown = new backend_ui_PsychUIDropDownMenu(objX + 140,objY,[""],function(id,stage) {
 			states_PlayState.SONG.stage = stage;
 			backend_StageData.loadDirectory(states_PlayState.SONG);
-			haxe_Log.trace("selected " + stage,{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 3277, className : "states.editors.ChartingState", methodName : "addSongTab"});
+			haxe_Log.trace("selected " + stage,{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 3282, className : "states.editors.ChartingState", methodName : "addSongTab"});
 		});
 		this.opponentDropDown = new backend_ui_PsychUIDropDownMenu(objX,objY + 40,[""],function(id,character) {
 			states_PlayState.SONG.player2 = character;
 			_gthis.updateJsonData();
 			_gthis.updateHeads(true);
 			_gthis.loadMusic();
-			haxe_Log.trace("selected " + character,{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 3286, className : "states.editors.ChartingState", methodName : "addSongTab"});
+			haxe_Log.trace("selected " + character,{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 3291, className : "states.editors.ChartingState", methodName : "addSongTab"});
 		});
 		this.girlfriendDropDown = new backend_ui_PsychUIDropDownMenu(objX,objY + 80,[""],function(id,character) {
 			states_PlayState.SONG.gfVersion = character;
-			haxe_Log.trace("selected " + character,{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 3292, className : "states.editors.ChartingState", methodName : "addSongTab"});
+			haxe_Log.trace("selected " + character,{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 3297, className : "states.editors.ChartingState", methodName : "addSongTab"});
 		});
 		tab_group.add(new flixel_text_FlxText(this.bpmStepper.x,this.bpmStepper.y - 15,50,"BPM:"));
 		tab_group.add(new flixel_text_FlxText(this.scrollSpeedStepper.x,this.scrollSpeedStepper.y - 15,80,"Scroll Speed:"));
@@ -165517,7 +165659,7 @@ states_editors_ChartingState.prototype = $extend(backend_MusicBeatState.prototyp
 					var e = haxe_Exception.caught(_g);
 					_gthis.showOutput("Error: " + e.get_message(),true);
 					var tmp = e.get_stack();
-					haxe_Log.trace(tmp == null ? "null" : haxe_CallStack.toString(tmp),{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 3371, className : "states.editors.ChartingState", methodName : "addFileTab"});
+					haxe_Log.trace(tmp == null ? "null" : haxe_CallStack.toString(tmp),{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 3376, className : "states.editors.ChartingState", methodName : "addFileTab"});
 				}
 			});
 		},btnWid);
@@ -165731,7 +165873,7 @@ states_editors_ChartingState.prototype = $extend(backend_MusicBeatState.prototyp
 						var e = haxe_Exception.caught(_g);
 						_gthis.showOutput("Error: " + e.get_message(),true);
 						var tmp = e.get_stack();
-						haxe_Log.trace(tmp == null ? "null" : haxe_CallStack.toString(tmp),{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 3551, className : "states.editors.ChartingState", methodName : "addFileTab"});
+						haxe_Log.trace(tmp == null ? "null" : haxe_CallStack.toString(tmp),{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 3556, className : "states.editors.ChartingState", methodName : "addFileTab"});
 					}
 				});
 			},btnWid);
@@ -165797,7 +165939,7 @@ states_editors_ChartingState.prototype = $extend(backend_MusicBeatState.prototyp
 						var e = haxe_Exception.caught(_g);
 						_gthis.showOutput("Error: " + e.get_message(),true);
 						var tmp = e.get_stack();
-						haxe_Log.trace(tmp == null ? "null" : haxe_CallStack.toString(tmp),{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 3626, className : "states.editors.ChartingState", methodName : "addFileTab"});
+						haxe_Log.trace(tmp == null ? "null" : haxe_CallStack.toString(tmp),{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 3631, className : "states.editors.ChartingState", methodName : "addFileTab"});
 					}
 				} else {
 					_gthis.showOutput("You must save/load a Chart first to Reload it!",true);
@@ -165878,7 +166020,7 @@ states_editors_ChartingState.prototype = $extend(backend_MusicBeatState.prototyp
 					var e = haxe_Exception.caught(_g);
 					_gthis.showOutput("Error: " + e.get_message(),true);
 					var tmp = e.get_stack();
-					haxe_Log.trace(tmp == null ? "null" : haxe_CallStack.toString(tmp),{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 3717, className : "states.editors.ChartingState", methodName : "addFileTab"});
+					haxe_Log.trace(tmp == null ? "null" : haxe_CallStack.toString(tmp),{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 3722, className : "states.editors.ChartingState", methodName : "addFileTab"});
 				}
 			});
 		},btnWid);
@@ -165938,7 +166080,7 @@ states_editors_ChartingState.prototype = $extend(backend_MusicBeatState.prototyp
 											}
 										}
 									} else {
-										haxe_Log.trace("File not found: " + chartToFind,{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 3787, className : "states.editors.ChartingState", methodName : "addFileTab"});
+										haxe_Log.trace("File not found: " + chartToFind,{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 3792, className : "states.editors.ChartingState", methodName : "addFileTab"});
 									}
 								}
 								var chartToFind = parentFolder + "events.json";
@@ -165982,7 +166124,7 @@ states_editors_ChartingState.prototype = $extend(backend_MusicBeatState.prototyp
 							var e = haxe_Exception.caught(_g);
 							_gthis.showOutput("Error: " + e.get_message(),true);
 							var tmp = e.get_stack();
-							haxe_Log.trace(tmp == null ? "null" : haxe_CallStack.toString(tmp),{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 3829, className : "states.editors.ChartingState", methodName : "addFileTab"});
+							haxe_Log.trace(tmp == null ? "null" : haxe_CallStack.toString(tmp),{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 3834, className : "states.editors.ChartingState", methodName : "addFileTab"});
 						}
 						state.close();
 					});
@@ -166114,7 +166256,7 @@ states_editors_ChartingState.prototype = $extend(backend_MusicBeatState.prototyp
 						var e = haxe_Exception.caught(_g);
 						_gthis.showOutput("Error: " + e.get_message(),true);
 						var tmp = e.get_stack();
-						haxe_Log.trace(tmp == null ? "null" : haxe_CallStack.toString(tmp),{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 3962, className : "states.editors.ChartingState", methodName : "addFileTab"});
+						haxe_Log.trace(tmp == null ? "null" : haxe_CallStack.toString(tmp),{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 3967, className : "states.editors.ChartingState", methodName : "addFileTab"});
 					}
 				});
 			});
@@ -166154,7 +166296,7 @@ states_editors_ChartingState.prototype = $extend(backend_MusicBeatState.prototyp
 					var e = haxe_Exception.caught(_g);
 					_gthis.showOutput("Error: " + e.get_message(),true);
 					var tmp = e.get_stack();
-					haxe_Log.trace(tmp == null ? "null" : haxe_CallStack.toString(tmp),{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 4008, className : "states.editors.ChartingState", methodName : "addFileTab"});
+					haxe_Log.trace(tmp == null ? "null" : haxe_CallStack.toString(tmp),{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 4013, className : "states.editors.ChartingState", methodName : "addFileTab"});
 				}
 			});
 		},btnWid);
@@ -166203,7 +166345,7 @@ states_editors_ChartingState.prototype = $extend(backend_MusicBeatState.prototyp
 			_gthis.selectedNotes = btn;
 			_gthis.addUndoAction("Select Note",{ old : sel, current : _gthis.selectedNotes.slice()});
 			_gthis.onSelectNote();
-			haxe_Log.trace("Notes selected: " + _gthis.selectedNotes.length,{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 4065, className : "states.editors.ChartingState", methodName : "addEditTab"});
+			haxe_Log.trace("Notes selected: " + _gthis.selectedNotes.length,{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 4070, className : "states.editors.ChartingState", methodName : "addEditTab"});
 		},btnWid);
 		btn.text.set_alignment("left");
 		tab_group.add(btn);
@@ -166857,7 +166999,7 @@ states_editors_ChartingState.prototype = $extend(backend_MusicBeatState.prototyp
 			var hideChars_r = new RegExp("[.,'\"%?!]","g".split("u").join(""));
 			var chartName = StringTools.trim(path.replace(invalidChars_r,"-").replace(hideChars_r,"")).toLowerCase() + ".json";
 			if(backend_Song.chartPath != null) {
-				chartName = StringTools.trim(HxOverrides.substr(backend_Song.chartPath,backend_Song.chartPath.lastIndexOf("/"),null));
+				chartName = states_editors_ChartingState._safeTrim(HxOverrides.substr(backend_Song.chartPath,backend_Song.chartPath.lastIndexOf("/"),null));
 			}
 			this.fileDialog.save(chartName,chartData,function() {
 				var newPath = _gthis.fileDialog.path;
@@ -166958,7 +167100,7 @@ states_editors_ChartingState.prototype = $extend(backend_MusicBeatState.prototyp
 				nextSectionTime = this.cachedSectionTimes[noteSec + 1];
 				curSectionTime = this.cachedSectionTimes[noteSec];
 				if(noteSec + 1 >= this.cachedSectionTimes.length) {
-					haxe_Log.trace("failsafe, cancel early and delete notes after this",{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 4689, className : "states.editors.ChartingState", methodName : "adaptNotesToNewTimes"});
+					haxe_Log.trace("failsafe, cancel early and delete notes after this",{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 4694, className : "states.editors.ChartingState", methodName : "adaptNotesToNewTimes"});
 					var changedSelected = false;
 					var _g = num;
 					var _g1 = this.notes.length;
@@ -167184,7 +167326,7 @@ states_editors_ChartingState.prototype = $extend(backend_MusicBeatState.prototyp
 			while(_g < _g1.length) {
 				var file = _g1[_g];
 				++_g;
-				file = StringTools.trim(file);
+				file = states_editors_ChartingState._safeTrim(file);
 				if(file.length > 0 && fileList.indexOf(file) == -1) {
 					fileList.push(file);
 				}
@@ -167214,7 +167356,7 @@ states_editors_ChartingState.prototype = $extend(backend_MusicBeatState.prototyp
 			while(_g2 < _g3.length) {
 				var file = _g3[_g2];
 				++_g2;
-				var path = haxe_io_Path.join([directory,StringTools.trim(file)]);
+				var path = haxe_io_Path.join([directory,states_editors_ChartingState._safeTrim(file)]);
 				if(!sys_FileSystem.isDirectory(path) && !StringTools.startsWith(file,"readme.")) {
 					var _g4 = 0;
 					while(_g4 < fileTypes.length) {
@@ -167444,7 +167586,7 @@ states_editors_ChartingState.prototype = $extend(backend_MusicBeatState.prototyp
 				var event = dataEvents[_g];
 				++_g;
 				if(event != null) {
-					haxe_Log.trace(HxOverrides.remove(this.events,event),{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 5085, className : "states.editors.ChartingState", methodName : "actionRemoveNotes"});
+					haxe_Log.trace(HxOverrides.remove(this.events,event),{ fileName : "source/states/editors/ChartingState.hx", lineNumber : 5090, className : "states.editors.ChartingState", methodName : "actionRemoveNotes"});
 					HxOverrides.remove(this.selectedNotes,event);
 					if(event.exists) {
 						event.colorTransform.redMultiplier = event.colorTransform.greenMultiplier = event.colorTransform.blueMultiplier = 1;
